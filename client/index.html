@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Canvas - Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">Collaborative Canvas</div>
+      <div class="controls">
+        <input id="name" placeholder="Your name" maxlength="20" />
+        <input id="room" placeholder="Room (default: main)" />
+        <button id="joinBtn">Join</button>
+      </div>
+    </header>
+    <main>
+      <aside class="toolbar">
+        <div class="tool-section">
+          <label>Tool</label>
+          <div class="tool-buttons">
+            <button id="brushBtn" class="active">Brush</button>
+            <button id="eraserBtn">Eraser</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <label>Color</label>
+          <input id="color" type="color" value="#000000" />
+        </div>
+        <div class="tool-section">
+          <label>Size</label>
+          <input id="size" type="range" min="1" max="40" value="4" />
+        </div>
+        <div class="tool-section">
+          <button id="undo">Undo</button>
+          <button id="redo">Redo</button>
+        </div>
+        <div class="tool-section">
+          <button id="clear">Clear (Room)</button>
+        </div>
+        <div class="tool-section">
+          <label>FPS:</label><span id="fps">0</span>
+        </div>
+        <hr/>
+        <div class="users">
+          <h4>Online</h4>
+          <ul id="usersList"></ul>
+        </div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <canvas id="c"></canvas>
+        <div id="cursors"></div>
+      </section>
+    </main>
+    <footer>
+      <small>Demo - Vanilla JS + Socket.IO - Supports pointer & touch</small>
+    </footer>
+  </div>
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="canvas.js"></script>
+</body>
+</html>

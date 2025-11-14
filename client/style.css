@@ -1,0 +1,28 @@
+:root{
+  --bg:#0f1720;
+  --panel:#0b1220;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --white:#e6eef6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--white);height:100vh;display:flex;align-items:stretch}
+#app{display:flex;flex-direction:column;width:100%}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:linear-gradient(90deg,#071021, #071827);border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{font-weight:700}
+.controls input{margin-right:8px;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--white)}
+main{display:flex;flex:1;overflow:hidden}
+.toolbar{width:260px;padding:16px;background:var(--panel);border-right:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:12px}
+.tool-section{display:flex;flex-direction:column;gap:8px}
+.tool-buttons button{padding:8px 12px;margin-right:6px;border-radius:6px;border:none;background:transparent;color:var(--muted);cursor:pointer}
+.tool-buttons button.active{background:var(--accent);color:#002; font-weight:600}
+input[type=range]{width:100%}
+#undo,#redo,#clear{padding:8px;border-radius:6px;border:none;background:rgba(255,255,255,0.04);color:var(--white);cursor:pointer}
+.canvas-wrap{flex:1;position:relative;display:flex;align-items:stretch;}
+canvas{flex:1;display:block;background:white;cursor:crosshair}
+#cursors{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.cursor{position:absolute;transform:translate(-50%,-50%);background:transparent;font-size:12px}
+.cursor .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,0.1) inset}
+.users ul{list-style:none;padding:0;margin:0}
+.users li{padding:6px;border-radius:6px;background:rgba(255,255,255,0.02);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+footer{height:36px;padding:6px 12px;background:linear-gradient(90deg,#071021, #071827);display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(255,255,255,0.02)}
